@@ -34,7 +34,7 @@ body {
     padding: 32px 20px;
     background: var(--page);
     color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Times New Roman", serif;
     transition: background-color 180ms ease, color 180ms ease;
 }
 
@@ -70,7 +70,7 @@ textarea {
 .entry-label,
 .status {
     color: var(--muted);
-    font-family: Arial, sans-serif;
+    font-family: "Times New Roman", serif;
     font-size: 0.75rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -147,7 +147,7 @@ button {
     background: transparent;
     color: var(--ink);
     cursor: pointer;
-    font-family: Arial, sans-serif;
+    font-family: "Times New Roman", serif;
     font-size: 0.82rem;
     transition: background-color 150ms ease, color 150ms ease;
 }
