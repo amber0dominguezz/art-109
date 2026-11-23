@@ -1,0 +1,193 @@
+/* light theme colors */
+:root {
+    color-scheme: light;
+    --page: #f5f3ee;
+    --paper: #fffefa;
+    --ink: #22211f;
+    --muted: #77736c;
+    --line: #dedbd3;
+    --button: #22211f;
+    --button-text: #fffefa;
+    --focus: #82bbaa;
+}
+
+/* dark theme colors */
+body.dark-theme {
+    color-scheme: dark;
+    --page: #171716;
+    --paper: #222220;
+    --ink: #f2f0e9;
+    --muted: #aaa69d;
+    --line: #45443f;
+    --button: #f2f0e9;
+    --button-text: #222220;
+    --focus: #82bbaa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 32px 20px;
+    background: var(--page);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+button,
+textarea {
+    font: inherit;
+}
+
+.journal {
+    width: min(100%, 760px);
+    min-height: min(820px, calc(100vh - 64px));
+    margin: 0 auto;
+    padding: clamp(24px, 6vw, 64px);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    box-shadow: 0 16px 48px rgb(34 33 31 / 7%);
+    display: flex;
+    flex-direction: column;
+}
+
+.topline,
+.entry-heading,
+.actions,
+.theme-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.eyebrow,
+.date,
+.entry-label,
+.status {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.eyebrow {
+    margin: 0;
+}
+
+h1 {
+    margin: 34px 0 10px;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 400;
+    letter-spacing: -0.06em;
+    line-height: 1;
+}
+
+.intro {
+    margin: 0 0 36px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.entry-heading {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.entry-label,
+.date {
+    margin: 0;
+    letter-spacing: 0.08em;
+}
+
+textarea {
+    flex: 1;
+    width: 100%;
+    min-height: 300px;
+    padding: 20px 0;
+    border: 0;
+    outline: 0;
+    resize: vertical;
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.08rem;
+    line-height: 1.9;
+}
+
+textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+textarea:focus-visible {
+    box-shadow: 0 2px 0 var(--focus);
+}
+
+.actions {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    min-height: 42px;
+    padding: 10px 15px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 0.82rem;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+button:hover,
+button:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.primary-button {
+    border-color: var(--button);
+    background: var(--button);
+    color: var(--button-text);
+}
+
+.status {
+    min-height: 1em;
+    margin: 18px 0 0;
+    letter-spacing: 0.04em;
+    text-transform: none;
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 12px;
+    }
+
+    .journal {
+        min-height: calc(100vh - 24px);
+        padding: 24px;
+    }
+
+    .topline,
+    .actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    h1 {
+        margin-top: 28px;
+    }
+}
