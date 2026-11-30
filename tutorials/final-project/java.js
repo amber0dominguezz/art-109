@@ -5,6 +5,8 @@ const THEME_KEY = "quiet-page-theme";
 const entryField = document.querySelector("#entry");
 const statusMessage = document.querySelector("#status");
 const page = document.body;
+const saveButton = document.querySelector("#save-entry");
+const deleteButton = document.querySelector("#delete-entry");
 
 // the date
 document.querySelector("#today-date").textContent = new Intl.DateTimeFormat(
@@ -121,7 +123,7 @@ function downloadEntryAsJpeg() {
 }
 
 // save writing and download it as an image
-document.querySelector("#save-entry").addEventListener("click", async () => {
+saveButton.addEventListener("click", async () => {
     let browserSaveFailed = false;
     try {
         localStorage.setItem(ENTRY_KEY, entryField.value);
@@ -145,14 +147,59 @@ document.querySelector("#save-entry").addEventListener("click", async () => {
     }
 });
 
-// delete saved copy
-document.querySelector("#delete-entry").addEventListener("click", () => {
+// delete saved copy with a motion toward the top-right corner
+deleteButton.addEventListener("click", async () => {
     try {
         localStorage.removeItem(ENTRY_KEY);
-        entryField.value = "";
-        statusMessage.textContent = "Entry deleted.";
     } catch (error) {
         statusMessage.textContent = "Unable to delete. Check your browser storage settings.";
+        return;
+    }
+
+    if (!entryField.value) {
+        statusMessage.textContent = "Entry deleted.";
+        return;
+    }
+
+    const bounds = entryField.getBoundingClientRect();
+    const moveX = window.innerWidth - bounds.right;
+    const moveY = -bounds.top;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    entryField.disabled = true;
+    saveButton.disabled = true;
+    deleteButton.disabled = true;
+    statusMessage.textContent = "Deleting entry...";
+
+    let deletionAnimation;
+    try {
+        deletionAnimation = entryField.animate(
+            [
+                { transform: "translate(0, 0) scale(1)", transformOrigin: "top right", opacity: 1 },
+                {
+                    transform: `translate(${moveX}px, ${moveY}px) scale(0.05)`,
+                    transformOrigin: "top right",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: prefersReducedMotion ? 0 : 700,
+                easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+                fill: "forwards"
+            }
+        );
+        await deletionAnimation.finished;
+        statusMessage.textContent = "Entry deleted.";
+    } catch (error) {
+        statusMessage.textContent = "Entry deleted, but the transition could not finish.";
+    } finally {
+        if (deletionAnimation) {
+            deletionAnimation.cancel();
+        }
+        entryField.value = "";
+        entryField.disabled = false;
+        saveButton.disabled = false;
+        deleteButton.disabled = false;
     }
 });
 
