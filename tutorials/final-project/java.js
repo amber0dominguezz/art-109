@@ -17,9 +17,8 @@ document.querySelector("#today-date").textContent = new Intl.DateTimeFormat(
 // restore saved entry
 try {
     entryField.value = localStorage.getItem(ENTRY_KEY) || "";
-    if (localStorage.getItem(THEME_KEY) === "black") {
-        page.classList.add("dark-theme");
-    }
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    page.classList.toggle("circuit-theme", savedTheme === "circuit");
 } catch (error) {
     statusMessage.textContent = "Your browser could not load saved journal data.";
 }
@@ -122,7 +121,7 @@ function downloadEntryAsJpeg() {
     });
 }
 
-// save writing and download it as an image
+// save writing and download it as jpg
 saveButton.addEventListener("click", async () => {
     let browserSaveFailed = false;
     try {
@@ -147,7 +146,7 @@ saveButton.addEventListener("click", async () => {
     }
 });
 
-// delete saved copy with a motion toward the top-right corner
+// delete saved entry
 deleteButton.addEventListener("click", async () => {
     try {
         localStorage.removeItem(ENTRY_KEY);
@@ -205,8 +204,7 @@ deleteButton.addEventListener("click", async () => {
 
 // remember theme
 function setTheme(theme) {
-    const isBlack = theme === "black";
-    page.classList.toggle("dark-theme", isBlack);
+    page.classList.toggle("circuit-theme", theme === "circuit");
 
     try {
         localStorage.setItem(THEME_KEY, theme);
@@ -216,10 +214,10 @@ function setTheme(theme) {
     }
 }
 
-document.querySelector("#black-theme").addEventListener("click", () => {
-    setTheme("black");
-});
-
 document.querySelector("#white-theme").addEventListener("click", () => {
     setTheme("white");
+});
+
+document.querySelector("#circuit-theme").addEventListener("click", () => {
+    setTheme("circuit");
 });

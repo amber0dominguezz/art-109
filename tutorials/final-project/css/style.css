@@ -11,17 +11,17 @@
     --focus: #82bbaa;
 }
 
-/* dark theme colors */
-body.dark-theme {
-    color-scheme: dark;
-    --page: #171716;
-    --paper: #222220;
-    --ink: #f2f0e9;
-    --muted: #aaa69d;
-    --line: #45443f;
-    --button: #f2f0e9;
-    --button-text: #222220;
-    --focus: #82bbaa;
+/* circuit theme colors */
+body.circuit-theme {
+    color-scheme: light;
+    --page: #263729;
+    --paper: #b8ac80;
+    --ink: #263629;
+    --muted: #55563f;
+    --line: #857d57;
+    --button: #31583e;
+    --button-text: #eee2b8;
+    --focus: #4f9963;
 }
 
 * {
@@ -60,6 +60,7 @@ textarea {
 .actions,
 .theme-controls {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
